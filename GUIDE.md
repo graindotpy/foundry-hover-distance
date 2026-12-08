@@ -1,3 +1,8 @@
+---
+category: Around the table
+audience: Everyone
+---
+
 # Hover Distance
 
 Select a token, hover over another, and see how far apart they are. Handy for "can I reach them?" and "are they in range?".
