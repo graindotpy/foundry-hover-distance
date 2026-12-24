@@ -1,5 +1,5 @@
 /**
- * Hover Distance (Foundry v13)
+ * Hover Distance (Foundry v13 and v14)
  * Hover over a token while you have another token selected to see the distance between them,
  * edge to edge, using the scene's grid and diagonal rules. Height difference (elevation) counts too.
  * Display only, on your own screen: nothing is saved and nobody else sees it.

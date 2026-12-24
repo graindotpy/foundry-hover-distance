@@ -4,7 +4,7 @@
   "description": "Hover over a token to see how far it is from the token you have selected. Display only: it changes nothing in the world.",
   "version": "0.1.0",
   "authors": [{ "name": "Adam" }],
-  "compatibility": { "minimum": "13", "verified": "13.351", "maximum": "13" },
+  "compatibility": { "minimum": "13", "verified": "14.371", "maximum": "14" },
   "esmodules": ["scripts/hover-distance.mjs"],
   "url": "https://github.com/graindotpy/foundry-hover-distance",
   "manifest": "https://github.com/graindotpy/foundry-hover-distance/releases/latest/download/module.json",
