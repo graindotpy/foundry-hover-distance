@@ -164,7 +164,8 @@ try {
     await page.evaluate(async ({ a, b }) => {
       await canvas.scene.updateEmbeddedDocuments("Token", [{ _id: hd.a.id, ...a }, { _id: hd.b.id, ...b }], { animate: false, teleport: true, forced: true });
       await new Promise(r => setTimeout(r, 200));
-      hd.a.control({ releaseOthers: true });
+      // On v14, selecting a token on another level would otherwise switch the view to that level.
+      hd.a.control({ releaseOthers: true, switchView: false });
     }, { a: { ...base, ...a }, b: { ...base, x: 1300, ...b } });
     await over("b");
     return page.evaluate(() => hd.label(hd.b)?.text ?? null);
@@ -253,6 +254,19 @@ try {
     await fixture("SQUARE");
     await expect("v14: token depth doesn't change the flat distance", "15 ft", { depth: 3 }, { depth: 1 });
     await expect("v14: height is measured between the tokens' elevations, whatever their depth", "30 ft (30 ft up/down)", { depth: 3, elevation: 30 }, { depth: 1 });
+    // dnd5e 6 can size a token from its creature without saving it on the token ("token size sync").
+    const synced = await page.evaluate(async () => {
+      await hd.b.actor.update({ "system.traits.size": "lrg" });
+      await hd.b.document.update({ "flags.dnd5e.lockSize": false, width: 1, height: 1, depth: 1 }, { animate: false });
+      await new Promise(r => setTimeout(r, 500));
+      return { sync: game.settings.get("dnd5e", "tokenSizeSync"), saved: hd.b.document._source.width, used: hd.b.document.width, drawn: hd.b.w, lock: hd.b.document.flags.dnd5e?.lockSize };
+    });
+    await away();
+    await page.evaluate(() => hd.b.document.update({ x: 600, y: 700, elevation: 0 }, { animate: false }));
+    await page.evaluate(() => hd.a.control({ releaseOthers: true, switchView: false }));
+    await over("b");
+    const large = await page.evaluate(() => hd.label(hd.b)?.text ?? null);
+    check("v14: a token that dnd5e sizes from a Large creature is measured at that size", synced.used === 2 && large === "15 ft", `"${large}" ${JSON.stringify(synced)}`);
     // A second level above the first, shown together with it, with B standing on it.
     const level = await page.evaluate(async () => {
       const scene = canvas.scene;
