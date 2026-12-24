@@ -87,7 +87,7 @@ try {
   const page = await ctx.newPage();
   const errors = [];
   let phase = "login";
-  // Uncaught errors from Foundry or the game system are only reported (dnd5e throws some on an instance's first start).
+  // Uncaught errors from Foundry or the game system are only reported, not failed.
   const others = new Set();
   page.on("pageerror", e => /hover-distance/.test(e.stack ?? "") ? errors.push(`[${phase}] ${e.stack}`) : others.add(String(e)));
   // Errors, and v14 deprecation warnings, that come from this module.
