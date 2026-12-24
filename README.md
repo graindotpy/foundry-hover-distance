@@ -2,7 +2,7 @@
 
 Hover over a token while another token is selected to see how far apart they are.
 
-- Foundry VTT v13 (tested on 13.351). Works with any game system.
+- Foundry VTT v13 and v14, from the same release. Works with any game system.
 
 ## Use
 
@@ -29,6 +29,7 @@ number, so it always goes up. Bump MAJOR.MINOR in `module.json` by hand when you
 
 ## Develop
 
-```
-npm test
-```
+- `npm test` runs the unit tests.
+- `node tests/live/run-live.mjs [instance]` runs the live test on a private Foundry instance with FoundryKeeper's
+  `fk-live` tool (Adam-PC). `FK_LIVE_HOME` picks the live-test folder, and so the Foundry version. The expected
+  distances are the same on v13 and v14. Run it on both, because one release serves both.

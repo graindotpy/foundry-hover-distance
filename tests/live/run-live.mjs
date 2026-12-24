@@ -87,7 +87,9 @@ try {
   const page = await ctx.newPage();
   const errors = [];
   let phase = "login";
-  page.on("pageerror", e => errors.push(`[${phase}] ${e.stack ?? e}`));
+  // Uncaught errors from Foundry or the game system are only reported (dnd5e throws some on an instance's first start).
+  const others = new Set();
+  page.on("pageerror", e => /hover-distance/.test(e.stack ?? "") ? errors.push(`[${phase}] ${e.stack}`) : others.add(String(e)));
   // Errors, and v14 deprecation warnings, that come from this module.
   page.on("console", m => { if ( ["error", "warning"].includes(m.type()) && /hover-distance/i.test(`${m.text()} ${m.location().url}`) ) errors.push(`[${phase}] ${m.text()}`); });
 
@@ -276,6 +278,7 @@ try {
   }
 
   check("no page errors or deprecation warnings from the module", errors.length === 0, errors.join("\n"));
+  if ( others.size ) console.log(`NOTE  ${others.size} errors from elsewhere, first: ${[...others].slice(0, 3).join(" | ")}`);
   await removeFixtures();
   await page.evaluate(() => game.logOut()).catch(() => {});
 } catch (e) {
