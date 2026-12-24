@@ -16,7 +16,7 @@ Answering range questions instantly without dragging out the ruler: whether the 
 1. Select a token (click it).
 2. Move your mouse over another token.
 
-A label above the hovered token shows the distance between them, measured edge to edge using the scene's grid and diagonal rules. If one of them is higher up (flying, on a ledge), the height difference is included and shown as "(N ft up)" or "(N ft down)".
+A label above the hovered token shows the distance between them, measured edge to edge using the scene's grid and diagonal rules. If one of them is higher up (flying, on a ledge), the height difference is included and shown after the distance, for example "30 ft (30 ft up/down)".
 
 ## Good to know
 

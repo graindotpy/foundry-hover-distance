@@ -1,5 +1,5 @@
 /**
- * Hover Distance (Foundry v13)
+ * Hover Distance (Foundry v13 and v14)
  * Hover over a token while you have another token selected to see the distance between them,
  * edge to edge, using the scene's grid and diagonal rules. Height difference (elevation) counts too.
  * Display only, on your own screen: nothing is saved and nobody else sees it.
@@ -16,6 +16,8 @@ function clear() {
 function cells(token) {
   const { size } = canvas.grid;
   const { x, y, width, height } = token.document;
+  // A Tiny token sits inside one square: use that square's centre wherever in it the token stands.
+  if (width < 1 && height < 1) return [canvas.grid.getCenterPoint({ x: x + (width * size) / 2, y: y + (height * size) / 2 })];
   const out = [];
   const w = Math.max(1, Math.round(width)), h = Math.max(1, Math.round(height));
   for (let i = 0; i < w; i++) for (let j = 0; j < h; j++) out.push({ x: x + (i + 0.5) * size, y: y + (j + 0.5) * size });
@@ -49,7 +51,9 @@ function show(token) {
   const Text = foundry.canvas?.containers?.PreciseText ?? PreciseText;
   label = new Text(text, style);
   label.anchor.set(0.5, 1);
-  label.position.set(token.w / 2, -6);
+  // Foundry writes the token's elevation ("+30 ft") just above it: go above that text, not over it.
+  const tip = token.tooltip;
+  label.position.set(token.w / 2, tip?.visible && tip.text ? tip.y - tip.height : -6);
   label.eventMode = "none";
   token.addChild(label);
 }
