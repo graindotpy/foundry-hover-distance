@@ -88,7 +88,7 @@ try {
   let phase = "login";
   // Uncaught errors from Foundry or the game system are only reported, not failed.
   const others = new Set();
-  page.on("pageerror", e => /hover-distance/.test(e.stack ?? "") ? errors.push(`[${phase}] ${e.stack}`) : others.add(String(e)));
+  page.on("pageerror", e => /hover-distance/.test(e.stack ?? "") ? errors.push(`[${phase}] ${e.stack}`) : others.add(`[${phase}] ${e.stack || e}`));
   // Errors, and v14 deprecation warnings, that come from this module.
   page.on("console", m => { if ( ["error", "warning"].includes(m.type()) && /hover-distance/i.test(`${m.text()} ${m.location().url}`) ) errors.push(`[${phase}] ${m.text()}`); });
 
