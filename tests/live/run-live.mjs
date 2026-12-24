@@ -254,9 +254,9 @@ try {
     await fixture("SQUARE");
     await expect("v14: token depth doesn't change the flat distance", "15 ft", { depth: 3 }, { depth: 1 });
     await expect("v14: height is measured between the tokens' elevations, whatever their depth", "30 ft (30 ft up/down)", { depth: 3, elevation: 30 }, { depth: 1 });
-    // dnd5e 6 can size a token from its creature without saving it on the token ("token size sync").
+    // dnd5e 6 sizes a token from its creature ("token size sync").
     const synced = await page.evaluate(async () => {
-      await hd.b.actor.update({ "system.traits.size": "lrg" });
+      await hd.b.actor.update({ "system.traits.size": "lg" });
       await hd.b.document.update({ "flags.dnd5e.lockSize": false, width: 1, height: 1, depth: 1 }, { animate: false });
       await new Promise(r => setTimeout(r, 500));
       return { sync: game.settings.get("dnd5e", "tokenSizeSync"), saved: hd.b.document._source.width, used: hd.b.document.width, drawn: hd.b.w, lock: hd.b.document.flags.dnd5e?.lockSize };
